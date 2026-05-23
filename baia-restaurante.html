@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baia Restaurante | Inhambane</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ocean:    #0B3D5E;
+            --ocean-mid:#1A6B8A;
+            --ocean-lt: #4EA8C6;
+            --areia:    #F5EDD6;
+            --areia-dk: #E8D5A8;
+            --verde:    #2D6A4F;
+            --verde-lt: #52B788;
+            --branco:   #FAFCFF;
+            --texto:    #1C2B35;
+            --cinza:    #7A8D97;
+            --coral:    #E07A5F;
+            --admin-bg: #061820;
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--branco);
+            color: var(--texto);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ── WAVE PATTERN ── */
+        .wave-divider {
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .wave-divider svg { display: block; }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 900;
+            padding: 1.1rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+        header.solid {
+            background: rgba(11,61,94,0.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+            cursor: pointer;
+        }
+        .logo-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem;
+            font-weight: 600;
+            color: var(--areia);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+        .logo-name span { color: var(--verde-lt); }
+        .logo-sub {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(245,237,214,0.55);
+            margin-top: 2px;
+        }
+
+        nav { display: flex; gap: 2.4rem; align-items: center; }
+        nav a {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(245,237,214,0.7);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.25s;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px; left: 0;
+            width: 0; height: 1.5px;
+            background: var(--verde-lt);
+            transition: width 0.3s ease;
+        }
+        nav a:hover, nav a.active-link { color: var(--areia); }
+        nav a:hover::after, nav a.active-link::after { width: 100%; }
+
+        .nav-reserve {
+            background: var(--verde);
+            color: var(--areia) !important;
+            padding: 9px 22px;
+            border-radius: 30px;
+            font-size: 0.75rem !important;
+            letter-spacing: 2px;
+            transition: background 0.25s, transform 0.2s !important;
+        }
+        .nav-reserve:hover { background: var(--verde-lt) !important; transform: translateY(-1px); color: white !important; }
+        .nav-reserve::after { display: none !important; }
+
+        /* ── HERO ── */
+        #home {
+            min-height: 100vh;
+            background:
+                linear-gradient(180deg, rgba(6,30,44,0.55) 0%, rgba(11,61,94,0.35) 60%, rgba(11,61,94,0.6) 100%),
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=85&w=1800') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--verde-lt);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .hero-eyebrow::before, .hero-eyebrow::after {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--verde-lt);
+            opacity: 0.6;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 8vw, 7.5rem);
+            font-weight: 300;
+            color: var(--areia);
+            line-height: 1;
+            letter-spacing: -1px;
+            margin-bottom: 0.4rem;
+        }
+        .hero-title em {
+            font-style: italic;
+            color: var(--verde-lt);
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: clamp(0.88rem, 1.5vw, 1rem);
+            color: rgba(245,237,214,0.75);
+            max-width: 480px;
+            line-height: 1.85;
+            margin: 1.5rem auto 2.8rem;
+            font-weight: 300;
+        }
+
+        .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .btn-ocean { background: var(--ocean-mid); color: var(--areia); }
+        .btn-ocean:hover { background: var(--ocean-lt); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,107,138,0.4); }
+        .btn-ghost { background: transparent; border: 1.5px solid rgba(245,237,214,0.5); color: var(--areia); }
+        .btn-ghost:hover { background: rgba(245,237,214,0.1); border-color: var(--areia); transform: translateY(-2px); }
+        .btn-green { background: var(--verde); color: var(--areia); }
+        .btn-green:hover { background: var(--verde-lt); color: white; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(45,106,79,0.35); }
+        .btn-coral { background: var(--coral); color: white; }
+        .btn-coral:hover { background: #d06040; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(224,122,95,0.35); }
+
+        /* Scroll indicator */
+        .scroll-hint {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: rgba(245,237,214,0.5);
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: floatHint 2.5s ease-in-out infinite;
+        }
+        .scroll-hint i { font-size: 1rem; }
+        @keyframes floatHint { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+        /* ── FEATURES BAND ── */
+        .features-band {
+            background: var(--ocean);
+            padding: 0;
+        }
+        .features-inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+        .feat {
+            padding: 2.2rem 1.8rem;
+            border-right: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transition: background 0.25s;
+        }
+        .feat:last-child { border-right: none; }
+        .feat:hover { background: rgba(255,255,255,0.05); }
+        .feat-icon {
+            width: 48px; height: 48px;
+            background: rgba(82,183,136,0.15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            color: var(--verde-lt);
+            font-size: 1.1rem;
+        }
+        .feat h4 { font-size: 0.85rem; font-weight: 500; color: var(--areia); margin-bottom: 3px; }
+        .feat p { font-size: 0.72rem; color: rgba(245,237,214,0.5); }
+
+        /* ── SECTION COMMON ── */
+        .sec-pad { padding: 6rem 8%; }
+        .sec-pad-sm { padding: 4rem 8%; }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.65rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--verde);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        .section-label::before {
+            content: '';
+            width: 20px; height: 1.5px;
+            background: var(--verde);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--ocean);
+        }
+        .section-title em { font-style: italic; color: var(--verde); }
+
+        .section-sub {
+            font-size: 0.9rem;
+            color: var(--cinza);
+            max-width: 480px;
+            line-height: 1.85;
+            margin-top: 1rem;
+            font-weight: 300;
+        }
+
+        /* ── SOBRE ── */
+        #sobre { background: var(--areia); }
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        .sobre-img-wrap {
+            position: relative;
+        }
+        .sobre-img-main {
+            width: 100%; border-radius: 4px;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            display: block;
+        }
+        .sobre-img-float {
+            position: absolute;
+            bottom: -2rem;
+            right: -2rem;
+            width: 55%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 5px solid var(--areia);
+        }
+        .sobre-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+        .stat { }
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: var(--ocean);
+            line-height: 1;
+        }
+        .stat-num span { color: var(--verde); }
+        .stat-lbl { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--cinza); margin-top: 4px; }
+
+        /* ── CARDÁPIO ── */
+        #cardapio { background: var(--branco); }
+        .menu-header { text-align: center; margin-bottom: 3rem; }
+        .menu-header .section-label { justify-content: center; }
+        .menu-header .section-label::before { display: none; }
+        .menu-header .section-label::after { content:''; width:20px;height:1.5px;background:var(--verde); }
+
+        /* Category tabs */
+        .cat-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            border-bottom: 1.5px solid #E5EEF4;
+            padding-bottom: 0;
+        }
+        .cat-tab {
+            padding: 0.9rem 1.6rem;
+            font-size: 0.73rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: var(--cinza);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            border-bottom: 2.5px solid transparent;
+            margin-bottom: -1.5px;
+            transition: all 0.25s;
+        }
+        .cat-tab:hover { color: var(--ocean); }
+        .cat-tab.active { color: var(--ocean); border-bottom-color: var(--ocean-mid); }
+
+        /* Menu list layout — alternates */
+        .menu-category { display: none; }
+        .menu-category.active { display: block; animation: fadeSlide 0.4s ease both; }
+
+        @keyframes fadeSlide {
+            from { opacity:0; transform: translateY(10px); }
+            to   { opacity:1; transform: translateY(0); }
+        }
+
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1px;
+            background: #E5EEF4;
+        }
+
+        .menu-item {
+            background: var(--branco);
+            padding: 1.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: background 0.2s;
+            position: relative;
+        }
+        .menu-item:hover { background: #F4F9FC; }
+        .menu-item-info { flex: 1; }
+        .menu-item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--ocean);
+            margin-bottom: 0.3rem;
+        }
+        .menu-item-desc {
+            font-size: 0.78rem;
+            color: var(--cinza);
+            line-height: 1.7;
+        }
+        .menu-item-qty {
+            font-size: 0.65rem;
+            color: var(--verde);
+            letter-spacing: 1px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+        .menu-item-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--ocean-mid);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .menu-item-del {
+            display: none;
+            position: absolute;
+            top: 10px; right: 10px;
+            background: none;
+            border: 1px solid rgba(255,68,68,0.3);
+            color: #ff6666;
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.65rem;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .menu-item-del:hover { background:#ff4444;color:white;border-color:#ff4444; }
+        body.admin-active .menu-item-del { display: flex; }
+
+        /* Divider between subcategories */
+        .sub-label {
+            background: var(--ocean);
+            color: var(--areia);
+            padding: 0.6rem 2rem;
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* ── DELIVERY / PEDIDO ── */
+        #pedido {
+            background: var(--ocean);
+            text-align: center;
+            padding: 6rem 8%;
+            position: relative;
+            overflow: hidden;
+        }
+        #pedido::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E") repeat;
+        }
+        #pedido .section-label { color: var(--verde-lt); justify-content: center; }
+        #pedido .section-label::before { background: var(--verde-lt); }
+        #pedido .section-label::after { content:'';width:20px;height:1.5px;background:var(--verde-lt); }
+        #pedido .section-title { color: var(--areia); }
+        #pedido .section-sub { color: rgba(245,237,214,0.65); margin: 1rem auto 2.5rem; }
+        .pedido-cards {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        .pedido-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 2rem 2.5rem;
+            width: 240px;
+            text-align: center;
+            transition: background 0.25s, transform 0.25s;
+        }
+        .pedido-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+        .pedido-card i { font-size: 2rem; color: var(--verde-lt); margin-bottom: 1rem; display: block; }
+        .pedido-card h4 { color: var(--areia); font-size: 1rem; margin-bottom: 0.4rem; }
+        .pedido-card p { color: rgba(245,237,214,0.5); font-size: 0.78rem; }
+
+        /* ── RESERVAS ── */
+        #reservas { background: var(--areia); }
+        .reservas-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+        .reservas-info .features-list {
+            list-style: none;
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(45,106,79,0.15);
+            font-size: 0.85rem;
+            color: var(--texto);
+        }
+        .features-list li i { color: var(--verde); width: 18px; text-align: center; }
+
+        .form-card {
+            background: var(--branco);
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 12px 40px rgba(11,61,94,0.1);
+        }
+        .form-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--ocean);
+            margin-bottom: 1.8rem;
+        }
+        .fg { margin-bottom: 1.2rem; }
+        .fg label {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--cinza);
+            margin-bottom: 0.5rem;
+        }
+        .fg input, .fg select, .fg textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #DDE8EF;
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            color: var(--texto);
+            background: var(--branco);
+            outline: none;
+            transition: border-color 0.25s;
+        }
+        .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--ocean-mid); }
+        .fg textarea { resize: vertical; min-height: 80px; }
+        .fg select option { background: white; }
+        .form-row { display: flex; gap: 1rem; }
+        .form-row .fg { flex: 1; }
+
+        /* ── CONTATO ── */
+        #contato { background: var(--branco); }
+        .contato-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+            border: 1.5px solid #E5EEF4;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+        .contato-card {
+            padding: 2.5rem 2rem;
+            border-right: 1.5px solid #E5EEF4;
+            text-align: center;
+            transition: background 0.25s;
+        }
+        .contato-card:last-child { border-right: none; }
+        .contato-card:hover { background: #F4F9FC; }
+        .contato-icon {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: rgba(26,107,138,0.1);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.2rem;
+            color: var(--ocean-mid);
+            font-size: 1.25rem;
+        }
+        .contato-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--ocean);
+            margin-bottom: 0.7rem;
+        }
+        .contato-card p { font-size: 0.82rem; color: var(--cinza); line-height: 1.9; }
+        .contato-card a { color: var(--ocean-mid); text-decoration: none; }
+        .contato-card a:hover { color: var(--verde); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--ocean);
+            padding: 4rem 8% 2rem;
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            flex-wrap: wrap;
+        }
+        .footer-brand .logo-name { font-size: 1.5rem; }
+        .footer-tagline { font-size: 0.75rem; color: rgba(245,237,214,0.45); margin-top: 0.5rem; max-width: 220px; line-height: 1.7; }
+        .footer-socials { display: flex; gap: 0.8rem; margin-top: 1.2rem; }
+        .footer-socials a {
+            width: 36px; height: 36px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(245,237,214,0.5);
+            font-size: 0.85rem;
+            transition: all 0.25s;
+            text-decoration: none;
+        }
+        .footer-socials a:hover { border-color: var(--verde-lt); color: var(--verde-lt); }
+        .footer-col h5 {
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--verde-lt);
+            margin-bottom: 1.2rem;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li {
+            font-size: 0.82rem;
+            color: rgba(245,237,214,0.55);
+            margin-bottom: 0.6rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .footer-col ul li:hover { color: var(--areia); }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.8rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .footer-copy { font-size: 0.72rem; color: rgba(245,237,214,0.3); }
+        .footer-xtack { font-size: 0.65rem; color: rgba(245,237,214,0.2); letter-spacing: 3px; text-transform: uppercase; }
+
+        /* ── WHATSAPP FLOAT ── */
+        .wa-float {
+            position: fixed;
+            bottom: 2rem; right: 2rem;
+            background: #25D366;
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.6rem;
+            box-shadow: 0 4px 18px rgba(37,211,102,0.4);
+            z-index: 800;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 25px rgba(37,211,102,0.55); }
+
+        /* ── ADMIN SYSTEM ── */
+        #admin-trigger {
+            position: fixed; bottom:0; left:0;
+            width:24px; height:24px;
+            z-index:9990; cursor:default; opacity:0;
+        }
+        #footer-admin-trigger { cursor: default; }
+
+        #admin-login {
+            position: fixed; inset:0;
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(16px);
+            display: none; align-items: center; justify-content: center;
+            z-index: 9998;
+        }
+        #admin-login.show { display: flex; }
+
+        .login-box {
+            background: #061820;
+            border: 1px solid rgba(82,183,136,0.2);
+            border-radius: 10px;
+            padding: 2.5rem 2rem;
+            width: 340px;
+            text-align: center;
+            position: relative;
+        }
+        .login-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            color: var(--areia);
+            margin-bottom: 0.2rem;
+        }
+        .login-sub { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #3a5a6a; margin-bottom: 1.8rem; }
+        .login-box input {
+            width:100%; padding: 12px 14px;
+            background:#0d2535; border: 1px solid #1a3a4a;
+            border-radius:6px; color:var(--areia);
+            font-family:'DM Sans',sans-serif; font-size:0.88rem;
+            outline:none; margin-bottom:1rem;
+            text-align:center; letter-spacing:4px;
+            transition: border-color 0.2s;
+        }
+        .login-box input:focus { border-color: var(--verde-lt); }
+        .login-box .login-btn {
+            width:100%; padding:12px;
+            background: var(--verde); color:white; border:none; border-radius:6px;
+            font-family:'DM Sans',sans-serif; font-size:0.82rem;
+            font-weight:500; letter-spacing:2px; text-transform:uppercase;
+            cursor:pointer; transition: background 0.2s;
+        }
+        .login-box .login-btn:hover { background: var(--verde-lt); }
+        .login-close { position:absolute; top:12px;right:14px; background:none; border:none; color:#335; font-size:1.1rem; cursor:pointer; transition:color 0.2s; }
+        .login-close:hover { color: var(--areia); }
+        #login-err { color:#ff7777; font-size:0.76rem; margin-top:-0.5rem; margin-bottom:0.8rem; display:none; }
+
+        #admin-overlay {
+            position:fixed; inset:0; background:rgba(0,0,0,0.5);
+            z-index:9993; opacity:0; pointer-events:none; transition:opacity 0.4s;
+        }
+        #admin-overlay.show { opacity:1; pointer-events:all; }
+
+        #admin-panel {
+            position:fixed; top:0; right:-490px; width:470px; height:100vh;
+            background: var(--admin-bg);
+            border-left: 1px solid rgba(82,183,136,0.12);
+            overflow-y: auto; z-index: 9994;
+            transition: right 0.4s cubic-bezier(.4,0,.2,1);
+        }
+        #admin-panel.open { right:0; }
+        #admin-panel::-webkit-scrollbar { width:4px; }
+        #admin-panel::-webkit-scrollbar-track { background:#050f15; }
+        #admin-panel::-webkit-scrollbar-thumb { background:#1a3a4a; border-radius:2px; }
+
+        .ap-head {
+            padding: 1.5rem 1.8rem;
+            border-bottom: 1px solid #0d2535;
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top:0; background: var(--admin-bg); z-index:2;
+        }
+        .ap-head-title {
+            font-family:'Cormorant Garamond',serif;
+            font-size:1.3rem; letter-spacing:2px; color: var(--areia);
+        }
+        .ap-head-sub { font-size:0.6rem; color:#3a5a6a; letter-spacing:2px; text-transform:uppercase; }
+        .ap-close { background:none;border:none;color:#3a5a6a;font-size:1rem;cursor:pointer;transition:color 0.2s;padding:4px; }
+        .ap-close:hover { color: var(--areia); }
+
+        .ap-body { padding:1.5rem 1.8rem; }
+
+        .ap-sec {
+            margin-bottom:2rem;
+            border: 1px solid #0d2535;
+            border-radius:8px; overflow:hidden;
+        }
+        .ap-sec-title {
+            background: #0a1e2b;
+            padding: 0.7rem 1.2rem;
+            font-size:0.68rem; letter-spacing:3px; text-transform:uppercase;
+            color: var(--verde-lt);
+            display:flex; align-items:center; gap:8px;
+        }
+        .ap-sec-body { padding:1.2rem; }
+
+        .ap-label { font-size:0.65rem; color:#4a7a8a; letter-spacing:2px; text-transform:uppercase; display:block; margin-bottom:4px; }
+        .ap-input {
+            width:100%; padding:9px 12px;
+            background:#0a1e2b; border:1px solid #0d2535;
+            color: var(--areia); border-radius:5px;
+            font-family:'DM Sans',sans-serif; font-size:0.82rem;
+            outline:none; transition:border-color 0.2s; margin-bottom:0.7rem;
+        }
+        .ap-input:focus { border-color: var(--verde-lt); }
+
+        .ap-btn {
+            padding:8px 16px; border:none; cursor:pointer;
+            border-radius:5px; font-family:'DM Sans',sans-serif;
+            font-size:0.75rem; font-weight:500; letter-spacing:1px;
+            text-transform:uppercase; transition:all 0.2s;
+            display:inline-flex; align-items:center; gap:6px;
+        }
+        .ap-btn-primary { background:var(--verde); color:white; }
+        .ap-btn-primary:hover { background:var(--verde-lt); }
+        .ap-btn-danger { background:transparent; border:1px solid rgba(255,68,68,0.3); color:#ff7777; }
+        .ap-btn-danger:hover { background:#ff4444; color:white; border-color:#ff4444; }
+        .ap-btn-ghost { background:#0d2535; color:#8aaabb; }
+        .ap-btn-ghost:hover { background:#152e40; color:var(--areia); }
+
+        .upload-area {
+            border:2px dashed #0d2535; border-radius:6px;
+            padding:1.5rem; text-align:center; cursor:pointer;
+            transition:border-color 0.2s; position:relative; margin-bottom:0.7rem;
+        }
+        .upload-area:hover { border-color: var(--verde-lt); }
+        .upload-area input[type="file"] { position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%; }
+        .upload-area i { font-size:1.6rem; color:#1a3a4a; display:block; margin-bottom:0.4rem; }
+        .upload-area p { font-size:0.73rem; color:#3a5a6a; }
+        .upload-preview { width:100%; height:130px; object-fit:cover; border-radius:4px; margin-bottom:0.7rem; display:none; }
+
+        /* Admin menu list */
+        .admin-list { display:flex; flex-direction:column; gap:6px; max-height:280px; overflow-y:auto; }
+        .admin-list-item {
+            display:flex; align-items:center; gap:10px;
+            background:#0a1e2b; border:1px solid #0d2535; border-radius:5px; padding:8px 10px;
+        }
+        .ali-info { flex:1; min-width:0; }
+        .ali-info strong { display:block; font-size:0.8rem; color:var(--areia); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .ali-info span { font-size:0.7rem; color:#3a5a6a; }
+        .ali-del { background:none; border:1px solid rgba(255,68,68,0.2); color:#ff7777; width:26px;height:26px; border-radius:50%;cursor:pointer; font-size:0.7rem; display:flex;align-items:center;justify-content:center; flex-shrink:0; transition:all 0.2s; }
+        .ali-del:hover { background:#ff4444; color:white; border-color:#ff4444; }
+
+        #ap-toast {
+            position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(16px);
+            background: var(--ocean); border:1px solid rgba(82,183,136,0.25);
+            color:var(--areia); padding:10px 22px; border-radius:30px;
+            font-size:0.8rem; z-index:99999; opacity:0;
+            transition:all 0.3s; pointer-events:none; white-space:nowrap;
+        }
+        #ap-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+        .ap-logout { padding:1rem 1.8rem; border-top:1px solid #0d2535; }
+
+        /* Add dish category select */
+        .ap-select {
+            width:100%; padding:9px 12px;
+            background:#0a1e2b; border:1px solid #0d2535;
+            color: var(--areia); border-radius:5px;
+            font-family:'DM Sans',sans-serif; font-size:0.82rem;
+            outline:none; margin-bottom:0.7rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 960px) {
+            .features-inner { grid-template-columns: 1fr 1fr; }
+            .feat:nth-child(2) { border-right: none; }
+            .feat:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.08); }
+            .feat:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.08); }
+            .sobre-grid, .reservas-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .sobre-img-float { display: none; }
+            .contato-grid { grid-template-columns: 1fr; }
+            .contato-card { border-right: none; border-bottom: 1.5px solid #E5EEF4; }
+            .contato-card:last-child { border-bottom: none; }
+            nav a:not(.nav-reserve) { display: none; }
+            #admin-panel { width: 100%; right: -100%; }
+        }
+        @media (max-width: 600px) {
+            .sec-pad { padding: 4rem 5%; }
+            header { padding: 0.9rem 5%; }
+            .features-inner { grid-template-columns: 1fr; }
+            .feat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+            .menu-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="main-header">
+    <div class="logo" onclick="showSec('home')">
+        <span class="logo-name">BAIA <span>•</span></span>
+        <span class="logo-sub">Restaurante · Inhambane</span>
+    </div>
+    <nav>
+        <a onclick="showSec('sobre')" class="nav-link">Sobre</a>
+        <a onclick="showSec('cardapio')" class="nav-link">Cardápio</a>
+        <a onclick="showSec('pedido')" class="nav-link">Delivery</a>
+        <a onclick="showSec('contato')" class="nav-link">Contato</a>
+        <a onclick="showSec('reservas')" class="nav-link nav-reserve">Reservar Mesa</a>
+    </nav>
+</header>
+
+<!-- HOME / HERO -->
+<section id="home">
+    <div class="hero-eyebrow">Inhambane · Moçambique · Frutos do Mar</div>
+    <h1 class="hero-title">
+        Sabores da
+        <em>Baia</em>
+    </h1>
+    <p class="hero-desc">Gastronomia fresca à beira do Oceano Índico. Grelhados, mariscos e pratos tradicionais servidos com o calor de Moçambique.</p>
+    <div class="hero-btns">
+        <button class="btn btn-ocean" onclick="showSec('cardapio')">
+            <i class="fas fa-utensils"></i> Ver Cardápio
+        </button>
+        <button class="btn btn-ghost" onclick="showSec('reservas')">
+            <i class="fas fa-calendar-check"></i> Reservar Mesa
+        </button>
+    </div>
+    <div class="scroll-hint">
+        <span>Scroll</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- FEATURES BAND -->
+<div class="features-band">
+    <div class="features-inner">
+        <div class="feat">
+            <div class="feat-icon"><i class="fas fa-fish"></i></div>
+            <div>
+                <h4>Frutos do Mar</h4>
+                <p>Peixe e marisco frescos do dia</p>
+            </div>
+        </div>
+        <div class="feat">
+            <div class="feat-icon"><i class="fas fa-fire-alt"></i></div>
+            <div>
+                <h4>Grelhados</h4>
+                <p>Carnes e espetadas na brasa</p>
+            </div>
+        </div>
+        <div class="feat">
+            <div class="feat-icon"><i class="fas fa-motorcycle"></i></div>
+            <div>
+                <h4>Delivery</h4>
+                <p>Entrega rápida via WhatsApp</p>
+            </div>
+        </div>
+        <div class="feat">
+            <div class="feat-icon"><i class="fas fa-star"></i></div>
+            <div>
+                <h4>Ambiente Único</h4>
+                <p>Vista da baia, brisa do mar</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre" class="sec-pad">
+    <div class="sobre-grid">
+        <div class="sobre-img-wrap">
+            <img class="sobre-img-main"
+                 src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=800"
+                 alt="Baia Restaurante">
+            <img class="sobre-img-float"
+                 src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=500"
+                 alt="Prato especial">
+        </div>
+        <div>
+            <span class="section-label">A Nossa História</span>
+            <h2 class="section-title">Um lugar onde<br>o mar <em>encontra</em><br>a mesa</h2>
+            <p class="section-sub">O Baia Restaurante nasceu do amor pela cozinha moçambicana e pela beleza da costa de Inhambane. Cada prato é preparado com ingredientes locais frescos, receitas tradicionais e a generosidade típica da nossa gente.</p>
+            <p class="section-sub" style="margin-top:0.8rem;">Do pequeno-almoço ao jantar, criamos memórias à mesa — com família, amigos ou simplesmente sozinho a desfrutar de uma vista linda.</p>
+            <div class="sobre-stats">
+                <div class="stat">
+                    <div class="stat-num">7<span>dias</span></div>
+                    <div class="stat-lbl">Aberto por semana</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">+5<span>k</span></div>
+                    <div class="stat-lbl">Clientes satisfeitos</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">4<span>.5★</span></div>
+                    <div class="stat-lbl">Avaliação Google</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider">
+    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" fill="#FAFCFF">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,50 L0,50 Z"/>
+    </svg>
+</div>
+
+<!-- CARDÁPIO -->
+<section id="cardapio" style="padding: 5rem 8%;">
+    <div class="menu-header">
+        <span class="section-label" style="justify-content:center;">Feito com Amor</span>
+        <h2 class="section-title" style="text-align:center;margin-top:0.3rem;">Nosso <em>Cardápio</em></h2>
+        <p class="section-sub" style="text-align:center;margin:1rem auto 0;">Pratos preparados na hora, com ingredientes frescos e sabores autênticos de Moçambique.</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="cat-tabs" id="cat-tabs">
+        <button class="cat-tab active" onclick="showCat('entradas')">Entradas</button>
+        <button class="cat-tab" onclick="showCat('sanduiches')">Sandes & Pequeno-Almoço</button>
+        <button class="cat-tab" onclick="showCat('saladas')">Saladas</button>
+        <button class="cat-tab" onclick="showCat('omeletes')">Omeletes & Tostas</button>
+        <button class="cat-tab" onclick="showCat('hamburgueres')">Hambúrgueres</button>
+        <button class="cat-tab" onclick="showCat('carnes-b')">Carne Vermelha</button>
+        <button class="cat-tab" onclick="showCat('frango')">Carne Branca</button>
+        <button class="cat-tab" onclick="showCat('espetadas')">Espetadas & Vorse</button>
+        <button class="cat-tab" onclick="showCat('bebidas')">Bebidas</button>
+    </div>
+
+    <!-- ENTRADAS -->
+    <div class="menu-category active" id="cat-entradas">
+        <div class="menu-list" id="list-entradas">
+            <!-- Preenchido pelo JS -->
+        </div>
+    </div>
+
+    <!-- SANDES & PEQUENO-ALMOÇO -->
+    <div class="menu-category" id="cat-sanduiches">
+        <div class="menu-list" id="list-sanduiches"></div>
+    </div>
+
+    <!-- SALADAS -->
+    <div class="menu-category" id="cat-saladas">
+        <div class="menu-list" id="list-saladas"></div>
+    </div>
+
+    <!-- OMELETES E TOSTAS -->
+    <div class="menu-category" id="cat-omeletes">
+        <div class="menu-list" id="list-omeletes"></div>
+    </div>
+
+    <!-- HAMBÚRGUERES -->
+    <div class="menu-category" id="cat-hamburgueres">
+        <div class="menu-list" id="list-hamburgueres"></div>
+    </div>
+
+    <!-- CARNE VERMELHA -->
+    <div class="menu-category" id="cat-carnes-b">
+        <div class="menu-list" id="list-carnes-b"></div>
+    </div>
+
+    <!-- CARNE BRANCA -->
+    <div class="menu-category" id="cat-frango">
+        <div class="menu-list" id="list-frango"></div>
+    </div>
+
+    <!-- ESPETADAS -->
+    <div class="menu-category" id="cat-espetadas">
+        <div class="menu-list" id="list-espetadas"></div>
+    </div>
+
+    <!-- BEBIDAS / CHÁS -->
+    <div class="menu-category" id="cat-bebidas">
+        <div class="menu-list" id="list-bebidas"></div>
+    </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-divider" style="background:var(--branco);">
+    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" fill="#0B3D5E">
+        <path d="M0,20 C480,50 960,0 1440,20 L1440,50 L0,50 Z"/>
+    </svg>
+</div>
+
+<!-- PEDIDO / DELIVERY -->
+<section id="pedido">
+    <span class="section-label" style="justify-content:center;margin-bottom:0.8rem;">
+        <i class="fas fa-motorcycle"></i>&nbsp; Peça Agora
+    </span>
+    <h2 class="section-title" style="text-align:center;margin-bottom:0.5rem;">O Baia chega<br>até <em style="color:var(--verde-lt);">si</em></h2>
+    <p class="section-sub" style="text-align:center;margin:0 auto;">A mesma qualidade, embalada com cuidado e entregue rapidamente onde estiver. Basta enviar mensagem!</p>
+
+    <div class="pedido-cards">
+        <div class="pedido-card">
+            <i class="fab fa-whatsapp"></i>
+            <h4>Via WhatsApp</h4>
+            <p>Envie a sua encomenda diretamente ao restaurante</p>
+        </div>
+        <div class="pedido-card">
+            <i class="fas fa-clock"></i>
+            <h4>30–45 minutos</h4>
+            <p>Tempo médio de entrega dentro da cidade</p>
+        </div>
+        <div class="pedido-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h4>Inhambane</h4>
+            <p>Entregamos em toda a área de Inhambane</p>
+        </div>
+    </div>
+
+    <div style="margin-top:3rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="https://wa.me/258850000000" target="_blank" class="btn btn-green">
+            <i class="fab fa-whatsapp"></i> Pedir pelo WhatsApp
+        </a>
+        <button class="btn btn-ghost" onclick="showSec('cardapio')">
+            <i class="fas fa-utensils"></i> Ver Cardápio
+        </button>
+    </div>
+</section>
+
+<!-- RESERVAS -->
+<section id="reservas" class="sec-pad">
+    <div class="reservas-grid">
+        <div class="reservas-info">
+            <span class="section-label">Reserve Já</span>
+            <h2 class="section-title">Uma mesa com<br>vista para a <em>baia</em></h2>
+            <p class="section-sub">Reserve a sua mesa e garanta uma experiência inesquecível. Seja para uma refeição em família, um jantar especial ou um almoço de negócios.</p>
+            <ul class="features-list">
+                <li><i class="fas fa-water"></i> Vista panorâmica da baia</li>
+                <li><i class="fas fa-leaf"></i> Ingredientes frescos e locais</li>
+                <li><i class="fas fa-wind"></i> Espaço com brisa do mar</li>
+                <li><i class="fas fa-child"></i> Ambiente familiar e acolhedor</li>
+                <li><i class="fas fa-beer"></i> Carta de bebidas completa</li>
+                <li><i class="fas fa-parking"></i> Estacionamento disponível</li>
+            </ul>
+        </div>
+        <div class="form-card">
+            <h3>Reservar Mesa</h3>
+            <form onsubmit="handleBooking(event)">
+                <div class="fg">
+                    <label>Nome Completo</label>
+                    <input type="text" placeholder="Ex: João Machava" required>
+                </div>
+                <div class="fg">
+                    <label>Telefone / WhatsApp</label>
+                    <input type="tel" placeholder="+258 85 000-0000" required>
+                </div>
+                <div class="form-row">
+                    <div class="fg">
+                        <label>Data</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="fg">
+                        <label>Hora</label>
+                        <input type="time" required>
+                    </div>
+                </div>
+                <div class="fg">
+                    <label>Número de Pessoas</label>
+                    <select required>
+                        <option value="">Selecionar</option>
+                        <option>1 pessoa</option>
+                        <option>2 pessoas</option>
+                        <option>3–4 pessoas</option>
+                        <option>5–8 pessoas</option>
+                        <option>9+ pessoas</option>
+                    </select>
+                </div>
+                <div class="fg">
+                    <label>Notas especiais (opcional)</label>
+                    <textarea placeholder="Alergias, ocasião especial, preferências..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-ocean" style="width:100%;justify-content:center;border-radius:6px;padding:13px;">
+                    <i class="fas fa-check"></i> Confirmar Reserva
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="sec-pad" style="background:var(--branco);">
+    <span class="section-label">Encontre-nos</span>
+    <h2 class="section-title">Contacto &amp; <em>Localização</em></h2>
+    <div class="contato-grid">
+        <div class="contato-card">
+            <div class="contato-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h4>Morada</h4>
+            <p>Rua da Baia, Inhambane<br>Inhambane, Moçambique</p>
+        </div>
+        <div class="contato-card">
+            <div class="contato-icon"><i class="fas fa-phone"></i></div>
+            <h4>Telefone &amp; WhatsApp</h4>
+            <p>
+                <a href="tel:+258850000000">+258 85 000-0000</a><br>
+                <a href="https://wa.me/258850000000">WhatsApp disponível</a>
+            </p>
+        </div>
+        <div class="contato-card">
+            <div class="contato-icon"><i class="fas fa-clock"></i></div>
+            <h4>Horário</h4>
+            <p>Seg – Dom<br>07:00 – 22:00</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="logo-name" style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--areia);letter-spacing:3px;">BAIA <span style="color:var(--verde-lt);">•</span></div>
+            <p class="footer-tagline">Sabores autênticos de Moçambique, servidos com o calor da baia de Inhambane.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h5>Menu</h5>
+            <ul>
+                <li onclick="showSec('sobre')">Sobre Nós</li>
+                <li onclick="showSec('cardapio')">Cardápio</li>
+                <li onclick="showSec('pedido')">Delivery</li>
+                <li onclick="showSec('reservas')">Reservas</li>
+                <li onclick="showSec('contato')">Contato</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h5>Especialidades</h5>
+            <ul>
+                <li>Grelhados de Carne</li>
+                <li>Espetadas</li>
+                <li>Hambúrgueres</li>
+                <li>Tostas & Omeletes</li>
+                <li>Saladas Frescas</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Baia Restaurante · Todos os direitos reservados</span>
+        <span class="footer-xtack" id="footer-admin-trigger">Criado por XTACK OFICIAL</span>
+    </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/258850000000" class="wa-float" target="_blank" title="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Admin Trigger (invisible bottom-left) -->
+<div id="admin-trigger"></div>
+
+<!-- Admin Login Modal -->
+<div id="admin-login">
+    <div class="login-box">
+        <button class="login-close" onclick="closeAdminLogin()">✕</button>
+        <div class="login-logo">BAIA •</div>
+        <div class="login-sub">Painel Administrativo</div>
+        <input type="password" id="admin-pass" placeholder="Senha de acesso" onkeydown="if(event.key==='Enter')checkLogin()">
+        <div id="login-err">Senha incorreta. Tente novamente.</div>
+        <button class="login-btn" onclick="checkLogin()">Entrar</button>
+    </div>
+</div>
+
+<!-- Admin Overlay -->
+<div id="admin-overlay" onclick="closeAdmin()"></div>
+
+<!-- Admin Panel -->
+<div id="admin-panel">
+    <div class="ap-head">
+        <div>
+            <div class="ap-head-title">Painel BAIA</div>
+            <div class="ap-head-sub">Gestão de conteúdo</div>
+        </div>
+        <button class="ap-close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <div class="ap-body">
+
+        <!-- ADICIONAR PRATO -->
+        <div class="ap-sec">
+            <div class="ap-sec-title"><i class="fas fa-plus"></i> Adicionar Prato ao Cardápio</div>
+            <div class="ap-sec-body">
+                <span class="ap-label">Categoria</span>
+                <select class="ap-select" id="dish-cat">
+                    <option value="entradas">Entradas</option>
+                    <option value="sanduiches">Sandes & Pequeno-Almoço</option>
+                    <option value="saladas">Saladas</option>
+                    <option value="omeletes">Omeletes & Tostas</option>
+                    <option value="hamburgueres">Hambúrgueres</option>
+                    <option value="carnes-b">Carne Vermelha</option>
+                    <option value="frango">Carne Branca</option>
+                    <option value="espetadas">Espetadas & Vorse</option>
+                    <option value="bebidas">Bebidas & Chás</option>
+                </select>
+                <span class="ap-label">Nome do Prato</span>
+                <input type="text" id="dish-name" class="ap-input" placeholder="Ex: Espetada Mista">
+                <span class="ap-label">Descrição</span>
+                <input type="text" id="dish-desc" class="ap-input" placeholder="Breve descrição (opcional)">
+                <span class="ap-label">Preço (MT)</span>
+                <input type="text" id="dish-price" class="ap-input" placeholder="Ex: 350 MT">
+                <div class="upload-area" id="dish-upload-area">
+                    <input type="file" accept="image/*" onchange="previewDishImg(event)">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Clica para adicionar imagem</p>
+                </div>
+                <img id="dish-img-preview" class="upload-preview">
+                <button class="ap-btn ap-btn-primary" style="width:100%;justify-content:center;" onclick="addDish()">
+                    <i class="fas fa-plus"></i> Adicionar Prato
+                </button>
+            </div>
+        </div>
+
+        <!-- GERIR CARDÁPIO -->
+        <div class="ap-sec">
+            <div class="ap-sec-title"><i class="fas fa-list"></i> Gerir Pratos</div>
+            <div class="ap-sec-body">
+                <div class="admin-list" id="admin-list"></div>
+                <p id="admin-list-empty" style="font-size:0.75rem;color:#3a5a6a;text-align:center;padding:1rem 0;display:none;">Sem pratos adicionados.</p>
+            </div>
+        </div>
+
+        <!-- IMAGEM HERO -->
+        <div class="ap-sec">
+            <div class="ap-sec-title"><i class="fas fa-image"></i> Imagem Principal (Hero)</div>
+            <div class="ap-sec-body">
+                <div class="upload-area">
+                    <input type="file" accept="image/*" onchange="previewHeroImg(event)">
+                    <i class="fas fa-image"></i>
+                    <p>Substituir imagem de fundo da home</p>
+                </div>
+                <img id="hero-img-preview" class="upload-preview">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="ap-btn ap-btn-primary" onclick="applyHeroImg()"><i class="fas fa-check"></i> Aplicar</button>
+                    <button class="ap-btn ap-btn-ghost" onclick="clearHeroImg()"><i class="fas fa-undo"></i> Repor</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INFO TEXTOS -->
+        <div class="ap-sec">
+            <div class="ap-sec-title"><i class="fas fa-edit"></i> Textos & Contacto</div>
+            <div class="ap-sec-body">
+                <span class="ap-label">Nome do Restaurante</span>
+                <input type="text" id="ap-nomerest" class="ap-input" placeholder="Baia Restaurante">
+                <span class="ap-label">Número de WhatsApp</span>
+                <input type="text" id="ap-wanumber" class="ap-input" placeholder="258850000000">
+                <span class="ap-label">Morada</span>
+                <input type="text" id="ap-morada" class="ap-input" placeholder="Rua da Baia, Inhambane">
+                <span class="ap-label">Horário</span>
+                <input type="text" id="ap-horario" class="ap-input" placeholder="07:00 – 22:00">
+                <button class="ap-btn ap-btn-primary" onclick="applyTexts()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+        </div>
+
+    </div><!-- /ap-body -->
+
+    <div class="ap-logout">
+        <button class="ap-btn ap-btn-danger" style="width:100%;justify-content:center;" onclick="logoutAdmin()">
+            <i class="fas fa-sign-out-alt"></i> Terminar Sessão
+        </button>
+    </div>
+</div><!-- /admin-panel -->
+
+<div id="ap-toast"></div>
+
+<script>
+/* ================================================================
+   CONFIG
+================================================================ */
+const ADMIN_PASS = 'baia2026';
+let adminLoggedIn = false;
+
+/* ================================================================
+   CARDÁPIO — DADOS PADRÃO (extraídos das fotos do menu)
+================================================================ */
+const DEFAULT_DISHES = {
+    entradas: [
+        { id:'e1', name:'Rissoles (4)', desc:'Rissoles tradicionais estaladiços', price:'100 MT' },
+        { id:'e2', name:'Croquetes (3)', desc:'Croquetes caseiros', price:'100 MT' },
+        { id:'e3', name:'Spring Rolls (3)', desc:'Spring rolls crocantes', price:'150 MT' },
+        { id:'e4', name:'Coxinha de Frango (3)', desc:'Coxinhas de frango suculentas', price:'150 MT' },
+        { id:'e5', name:'Casquinhas (4)', desc:'Casquinhas artesanais', price:'100 MT' },
+        { id:'e6', name:'Samosas (4)', desc:'Samosas estaladiças', price:'100 MT' },
+    ],
+    sanduiches: [
+        { id:'s1', name:'Sandes de Ovo', desc:'Sandes com ovo', price:'80 MT' },
+        { id:'s2', name:'Sandes de Queijo', desc:'Sandes com queijo fundido', price:'80 MT' },
+        { id:'s3', name:'Sandes de Palone', desc:'Sandes de palone', price:'80 MT' },
+        { id:'s4', name:'Sandes Mista', desc:'Sandes mista especial da casa', price:'120 MT' },
+        { id:'s5', name:'Pão de Alho', desc:'Pão de alho com manteiga', price:'120 MT' },
+    ],
+    saladas: [
+        { id:'sal1', name:'Salada Normal', desc:'Salada fresca da época', price:'80 MT' },
+        { id:'sal2', name:'Salada Grega', desc:'Salada grega com queijo feta', price:'350 MT' },
+        { id:'sal3', name:'Salada de Atum', desc:'Salada com atum e legumes', price:'200 MT' },
+        { id:'sal4', name:'Salada com Frango', desc:'Salada completa com frango grelhado', price:'250 MT' },
+    ],
+    omeletes: [
+        { id:'o1', name:'Omelete Simples', desc:'Omelete no ponto certo', price:'100 MT' },
+        { id:'o2', name:'Omelete com Batata', desc:'Omelete acompanhada de batata', price:'200 MT' },
+        { id:'o3', name:'Omelete com Queijo', desc:'Omelete com queijo fundido', price:'150 MT' },
+        { id:'o4', name:'Omelete Rolo de Ovo', desc:'Rolo de ovo especial', price:'120 MT' },
+        { id:'o5', name:'Ovo Mexido', desc:'Ovos mexidos perfeitos', price:'80 MT' },
+        { id:'o6', name:'Ovo Estrelado (2)', desc:'Dois ovos estrelados', price:'100 MT' },
+        { id:'o7', name:'Ovo Cozido (2)', desc:'Dois ovos cozidos', price:'50 MT' },
+        { id:'o8', name:'Tosta de Queijo', desc:'Tosta com queijo derretido', price:'80 MT' },
+        { id:'o9', name:'Tosta de Atum', desc:'Tosta com atum e queijo', price:'130 MT' },
+        { id:'o10', name:'Tosta de Frango', desc:'Tosta de frango grelhado', price:'200 MT' },
+        { id:'o11', name:'Tosta Mista', desc:'Tosta mista variada', price:'200 MT' },
+        { id:'o12', name:'Tosta de Ovo', desc:'Tosta com ovo', price:'100 MT' },
+    ],
+    hamburgueres: [
+        { id:'h1', name:'Hambúrguer Simples', desc:'Hambúrguer clássico', price:'200 MT' },
+        { id:'h2', name:'Hambúrguer Completo', desc:'Hambúrguer com alface, tomate, queijo e molho especial', price:'250 MT' },
+        { id:'h3', name:'Hambúrguer Duplo', desc:'Dois hambúrgueres empilhados com tudo', price:'350 MT' },
+    ],
+    'carnes-b': [
+        { id:'cm1', name:'Milanese Steak', desc:'Steak milanesa com arroz, batatas e salada', price:'300 MT' },
+        { id:'cm2', name:'Beef Rump', desc:'Rump de vaca grelhado', price:'400 MT' },
+        { id:'cm3', name:'Costeleta de Porco', desc:'Costeleta de porco grelhada', price:'450 MT' },
+        { id:'cm4', name:'Portuguese Beef', desc:'Bife à portuguesa', price:'500 MT' },
+        { id:'cm5', name:'Boss Steak', desc:'O nosso steak especial', price:'550 MT' },
+        { id:'cm6', name:'T-Bone', desc:'T-Bone suculento grelhado na brasa', price:'350 MT' },
+        { id:'cm7', name:'Rump Steak', desc:'Rump steak no ponto', price:'400–600 MT' },
+    ],
+    frango: [
+        { id:'f1', name:'¼ Frango', desc:'Quarto de frango (asas, peito ou pernas)', price:'150 MT' },
+        { id:'f2', name:'½ Frango', desc:'Meio frango grelhado', price:'300 MT' },
+        { id:'f3', name:'Frango Inteiro', desc:'Frango inteiro grelhado', price:'500 MT' },
+        { id:'f4', name:'Filete de Frango Panado', desc:'Filete de frango panado estaladiço', price:'350 MT' },
+        { id:'f5', name:'Porção de Frango Simples', desc:'Porção de frango simples', price:'250 MT' },
+        { id:'f6', name:'Porção de Frango Completa', desc:'Porção completa com acompanhamentos', price:'350 MT' },
+        { id:'f7', name:'Frango à Zambiana', desc:'Frango estilo zambiano', price:'1.000 MT' },
+        { id:'f8', name:'Frango Cafrial', desc:'Frango cafrial picante', price:'1.200 MT' },
+        { id:'f9', name:'Pato Estufado', desc:'Pato estufado lentamente', price:'1.500 MT' },
+    ],
+    espetadas: [
+        { id:'esp1', name:'Espetada de Frango', desc:'Espetada de frango grelhada na brasa', price:'300 MT' },
+        { id:'esp2', name:'Espetada de Carne', desc:'Espetada de carne bovina', price:'350 MT' },
+        { id:'esp3', name:'Espetada de Marisco', desc:'Espetada mista de marisco', price:'350 MT' },
+        { id:'esp4', name:'Vorse (250g)', desc:'Vorse grelhado, 250 gramas', price:'400 MT' },
+        { id:'esp5', name:'Rachel', desc:'Rachel especial da casa', price:'50 MT' },
+    ],
+    bebidas: [
+        { id:'b1', name:'Chá Simples', desc:'Chá simples quente', price:'50 MT' },
+        { id:'b2', name:'Chá com Leite', desc:'Chá com leite', price:'80 MT' },
+        { id:'b3', name:'Chá Verde', desc:'Chá verde natural', price:'80 MT' },
+        { id:'b4', name:'Café Ricoff Simples', desc:'Café Ricoff simples', price:'80 MT' },
+        { id:'b5', name:'Café Ricoff com Leite', desc:'Café Ricoff com leite cremoso', price:'150 MT' },
+        { id:'b6', name:'Cappuccino', desc:'Cappuccino cremoso', price:'150 MT' },
+        { id:'b7', name:'Galão', desc:'Galão tradicional', price:'150 MT' },
+        { id:'b8', name:'Chocolate Quente', desc:'Chocolate quente cremoso', price:'150 MT' },
+    ],
+};
+
+let DISHES = {};
+
+/* ================================================================
+   SAVE / LOAD
+================================================================ */
+function save(k, v) { try { localStorage.setItem(k, typeof v==='string'?v:JSON.stringify(v)); } catch(e){} }
+function load(k)    { try { return localStorage.getItem(k); } catch(e){ return null; } }
+
+function initDishes() {
+    const saved = load('baia_dishes');
+    if (saved) {
+        try { DISHES = JSON.parse(saved); } catch(e) { DISHES = deepCopy(DEFAULT_DISHES); }
+    } else {
+        DISHES = deepCopy(DEFAULT_DISHES);
+    }
+}
+
+function deepCopy(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+/* ================================================================
+   RENDER CARDÁPIO
+================================================================ */
+function renderAll() {
+    Object.keys(DISHES).forEach(cat => renderCat(cat));
+    renderAdminList();
+}
+
+function renderCat(cat) {
+    const list = document.getElementById('list-' + cat);
+    if (!list) return;
+    const items = DISHES[cat] || [];
+    list.innerHTML = items.map(d => `
+        <div class="menu-item" id="item-${d.id}">
+            <button class="menu-item-del" onclick="delDish('${cat}','${d.id}')"><i class="fas fa-times"></i></button>
+            <div class="menu-item-info">
+                <div class="menu-item-name">${d.name}</div>
+                ${d.desc ? `<div class="menu-item-desc">${d.desc}</div>` : ''}
+            </div>
+            <div class="menu-item-price">${d.price}</div>
+        </div>
+    `).join('');
+}
+
+function renderAdminList() {
+    const list = document.getElementById('admin-list');
+    const empty = document.getElementById('admin-list-empty');
+    let all = [];
+    Object.entries(DISHES).forEach(([cat, arr]) => arr.forEach(d => all.push({...d, cat})));
+    if (!all.length) {
+        list.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+    }
+    empty.style.display = 'none';
+    list.innerHTML = all.map(d => `
+        <div class="admin-list-item">
+            <div class="ali-info">
+                <strong>${d.name}</strong>
+                <span>${d.price} · ${d.cat}</span>
+            </div>
+            <button class="ali-del" onclick="delDish('${d.cat}','${d.id}')"><i class="fas fa-times"></i></button>
+        </div>
+    `).join('');
+}
+
+/* ================================================================
+   CATEGORY TABS
+================================================================ */
+function showCat(id) {
+    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    const cat = document.getElementById('cat-' + id);
+    if (cat) cat.classList.add('active');
+    document.querySelectorAll('.cat-tab').forEach(t => {
+        if (t.getAttribute('onclick') && t.getAttribute('onclick').includes("'" + id + "'")) t.classList.add('active');
+    });
+}
+
+/* ================================================================
+   NAVEGAÇÃO SPA
+================================================================ */
+function showSec(id) {
+    window.scrollTo({top:0, behavior:'smooth'});
+    // For this site sections are always visible (scroll-based page), just scroll to section
+    const el = document.getElementById(id);
+    if (el) {
+        setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 100);
+    }
+    document.querySelectorAll('.nav-link').forEach(l => {
+        l.classList.remove('active-link');
+        const fn = l.getAttribute('onclick') || '';
+        if (fn.includes("'" + id + "'")) l.classList.add('active-link');
+    });
+}
+
+// Sticky header
+window.addEventListener('scroll', () => {
+    document.getElementById('main-header').classList.toggle('solid', window.scrollY > 60);
+});
+
+/* ================================================================
+   ADD DISH
+================================================================ */
+let pendingDishImg = '';
+
+function previewDishImg(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = ev => {
+        pendingDishImg = ev.target.result;
+        const p = document.getElementById('dish-img-preview');
+        p.src = pendingDishImg; p.style.display = 'block';
+    };
+    r.readAsDataURL(file);
+}
+
+function addDish() {
+    if (!adminLoggedIn) { showToast('Acesso restrito.'); return; }
+    const cat   = document.getElementById('dish-cat').value;
+    const name  = document.getElementById('dish-name').value.trim();
+    const desc  = document.getElementById('dish-desc').value.trim();
+    const price = document.getElementById('dish-price').value.trim();
+    if (!name) { showToast('Preenche o nome do prato.'); return; }
+    if (!DISHES[cat]) DISHES[cat] = [];
+    DISHES[cat].push({ id:'d'+Date.now(), name, desc, price: price||'Preço a consultar' });
+    save('baia_dishes', DISHES);
+    renderAll();
+    document.getElementById('dish-name').value = '';
+    document.getElementById('dish-desc').value = '';
+    document.getElementById('dish-price').value = '';
+    document.getElementById('dish-img-preview').style.display = 'none';
+    pendingDishImg = '';
+    showToast('Prato adicionado!');
+}
+
+function delDish(cat, id) {
+    if (!adminLoggedIn) return;
+    if (!DISHES[cat]) return;
+    DISHES[cat] = DISHES[cat].filter(d => d.id !== id);
+    save('baia_dishes', DISHES);
+    renderAll();
+    showToast('Prato removido.');
+}
+
+/* ================================================================
+   HERO IMAGE
+================================================================ */
+let pendingHeroImg = '';
+
+function previewHeroImg(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = ev => {
+        pendingHeroImg = ev.target.result;
+        const p = document.getElementById('hero-img-preview');
+        p.src = pendingHeroImg; p.style.display='block';
+    };
+    r.readAsDataURL(file);
+}
+function applyHeroImg() {
+    if (!adminLoggedIn) return;
+    if (!pendingHeroImg) { showToast('Seleciona uma imagem.'); return; }
+    document.getElementById('home').style.backgroundImage =
+        `linear-gradient(180deg,rgba(6,30,44,.55) 0%,rgba(11,61,94,.35) 60%,rgba(11,61,94,.6) 100%),url('${pendingHeroImg}')`;
+    save('baia_hero_img', pendingHeroImg);
+    showToast('Imagem aplicada!');
+}
+function clearHeroImg() {
+    if (!adminLoggedIn) return;
+    document.getElementById('home').style.backgroundImage = '';
+    localStorage.removeItem('baia_hero_img');
+    document.getElementById('hero-img-preview').style.display='none';
+    pendingHeroImg='';
+    showToast('Imagem reposta ao padrão.');
+}
+
+/* ================================================================
+   TEXTOS / CONTACTO
+================================================================ */
+function applyTexts() {
+    if (!adminLoggedIn) return;
+    const wa = document.getElementById('ap-wanumber').value.trim();
+    if (wa) {
+        document.querySelector('.wa-float').href = 'https://wa.me/' + wa;
+    }
+    const morada = document.getElementById('ap-morada').value.trim();
+    if (morada) {
+        document.querySelectorAll('.contato-card')[0].querySelector('p').innerHTML = morada;
+    }
+    const horario = document.getElementById('ap-horario').value.trim();
+    if (horario) {
+        document.querySelectorAll('.contato-card')[2].querySelector('p').innerHTML = 'Seg – Dom<br>' + horario;
+    }
+    save('baia_settings', {wa, morada, horario});
+    showToast('Informações guardadas!');
+}
+
+function loadSettings() {
+    const s = load('baia_settings');
+    if (s) {
+        try {
+            const obj = JSON.parse(s);
+            if (obj.wa) document.getElementById('ap-wanumber').value = obj.wa;
+            if (obj.morada) document.getElementById('ap-morada').value = obj.morada;
+            if (obj.horario) document.getElementById('ap-horario').value = obj.horario;
+        } catch(e){}
+    }
+    const heroImg = load('baia_hero_img');
+    if (heroImg) {
+        document.getElementById('home').style.backgroundImage =
+            `linear-gradient(180deg,rgba(6,30,44,.55) 0%,rgba(11,61,94,.35) 60%,rgba(11,61,94,.6) 100%),url('${heroImg}')`;
+    }
+}
+
+/* ================================================================
+   RESERVAS
+================================================================ */
+function handleBooking(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+    btn.disabled = true;
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check"></i> Reserva Enviada!';
+        btn.style.background = '#2D6A4F';
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-check"></i> Confirmar Reserva';
+            btn.style.background = '';
+            btn.disabled = false;
+            e.target.reset();
+        }, 3000);
+    }, 1500);
+}
+
+/* ================================================================
+   ADMIN — LOGIN / PAINEL
+================================================================ */
+let clickCount = 0, clickTimer = null;
+
+function handleAdminTrigger() {
+    clickCount++;
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => { clickCount = 0; }, 2000);
+    if (clickCount >= 5) {
+        clickCount = 0;
+        adminLoggedIn ? openAdmin() : openAdminLogin();
+    }
+}
+document.getElementById('admin-trigger').addEventListener('click', handleAdminTrigger);
+document.getElementById('footer-admin-trigger').addEventListener('click', handleAdminTrigger);
+
+function openAdminLogin() {
+    document.getElementById('admin-login').classList.add('show');
+    setTimeout(() => document.getElementById('admin-pass').focus(), 100);
+}
+function closeAdminLogin() {
+    document.getElementById('admin-login').classList.remove('show');
+    document.getElementById('admin-pass').value = '';
+    document.getElementById('login-err').style.display = 'none';
+}
+function checkLogin() {
+    if (document.getElementById('admin-pass').value === ADMIN_PASS) {
+        adminLoggedIn = true;
+        closeAdminLogin();
+        openAdmin();
+        showToast('Bem-vindo ao Painel BAIA');
+    } else {
+        document.getElementById('login-err').style.display = 'block';
+        document.getElementById('admin-pass').value = '';
+        document.getElementById('admin-pass').focus();
+    }
+}
+function openAdmin() {
+    document.getElementById('admin-panel').classList.add('open');
+    document.getElementById('admin-overlay').classList.add('show');
+    document.body.classList.add('admin-active');
+    renderAdminList();
+}
+function closeAdmin() {
+    document.getElementById('admin-panel').classList.remove('open');
+    document.getElementById('admin-overlay').classList.remove('show');
+}
+function logoutAdmin() {
+    adminLoggedIn = false;
+    document.body.classList.remove('admin-active');
+    closeAdmin();
+    showToast('Sessão encerrada.');
+}
+
+/* ================================================================
+   TOAST
+================================================================ */
+let toastTimer;
+function showToast(msg) {
+    const t = document.getElementById('ap-toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ================================================================
+   INIT
+================================================================ */
+initDishes();
+renderAll();
+loadSettings();
+
+// Make home full-page scroll naturally
+document.querySelectorAll('nav a[onclick]').forEach(a => {
+    a.addEventListener('click', function(e) {
+        e.preventDefault();
+    });
+});
+</script>
+</body>
+</html>
